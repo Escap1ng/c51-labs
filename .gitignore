@@ -1,0 +1,21 @@
+# 与本工程无关的驱动日志目录
+NVIDIA Corporation/
+
+# Keil 编译中间产物（build/ 下的 .hex 保留）
+*.build.log
+*.OBJ
+*.obj
+*.LST
+*.lst
+*.M51
+*.m51
+*.plg
+*.lnp
+*.bak
+*.uvgui.*
+*.uvgui_*
+Objects/
+Listings/
+
+# Python
+__pycache__/
