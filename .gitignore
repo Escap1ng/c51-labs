@@ -1,7 +1,11 @@
 # 与本工程无关的驱动日志目录
 NVIDIA Corporation/
 
-# Keil 编译中间产物（build/ 下的 .hex 保留）
+# build/ 只归档 .hex 成品，其余中间产物一律忽略
+build/*
+!build/*.hex
+
+# Keil 编译中间产物
 *.build.log
 *.OBJ
 *.obj
