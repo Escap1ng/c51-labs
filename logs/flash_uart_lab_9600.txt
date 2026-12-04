@@ -1,0 +1,22 @@
+Waiting for MCU, please cycle power: done
+Target model:
+  Name: STC89C52RC/LE52RC
+  Magic: F002
+  Code flash: 8.0 KB
+  EEPROM flash: 6.0 KB
+Target frequency: 11.088 MHz
+Target BSL version: 6.6C
+Target options:
+  cpu_6t_enabled=False
+  bsl_pindetect_enabled=False
+  eeprom_erase_enabled=False
+  clock_gain=high
+  ale_enabled=True
+  xram_enabled=True
+  watchdog_por_enabled=False
+Loading flash: 2370 bytes (Intel HEX)
+Switching to 115200 baud: checking setting testing done
+Erasing 10 blocks: done
+Writing flash:   0%|          | 0/2560 [00:00<?, ? Bytes/s]Writing flash:  15%|¨€¨„        | 384/2560 [00:00<00:00, 3465.13 Bytes/s]Writing flash:  30%|¨€¨€¨€       | 768/2560 [00:00<00:00, 2676.61 Bytes/s]Writing flash:  45%|¨€¨€¨€¨€¨„     | 1152/2560 [00:00<00:00, 2490.29 Bytes/s]Writing flash:  60%|¨€¨€¨€¨€¨€¨€    | 1536/2560 [00:00<00:00, 2411.75 Bytes/s]Writing flash:  70%|¨€¨€¨€¨€¨€¨€¨€   | 1792/2560 [00:00<00:00, 2383.38 Bytes/s]Writing flash:  80%|¨€¨€¨€¨€¨€¨€¨€¨€  | 2048/2560 [00:00<00:00, 2362.32 Bytes/s]Writing flash:  90%|¨€¨€¨€¨€¨€¨€¨€¨€¨€ | 2304/2560 [00:00<00:00, 2348.52 Bytes/s]Writing flash: 2688 Bytes [00:01, 2656.06 Bytes/s]                      
+Setting options: done
+Disconnected!

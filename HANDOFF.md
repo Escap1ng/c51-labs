@@ -18,7 +18,8 @@
 
 ## 当前状态
 
-- 板内固件 = `build/timer_lab.hex`（实验六 定时/计数器，2026-11-27 烧录并实板验证）。
+- 板内固件 = `build/uart_lab.hex`（实验七 串口通讯，9600 轮，2026-12-04 烧录；源码以他桌面 `思政/实验7_串口通讯/main.c` 为准收进 `src/uart_lab.c`）。
+- 实验五③ `int0_int1_delay` 四轮实测中止（2026-12-04 误烧一轮低/低后被覆盖）。
 - 计算器（`src/calc.c`）此前实板验证通过（键盘、显示、加减、负数），固件已被覆盖。
 - 学号滚动固件已被覆盖；`src/main.c` 与 `build/main.hex` 是脱敏占位号 2024000000。
 - 实验报告 docx 不在本工程目录。
@@ -36,3 +37,11 @@
 - **坑**：TMOD 高半字节方式 2 的编码是 M1M0=10 即 0x60（整值 0x61）；误写 0x50 是方式 1、不自动重装，只有第一个脉冲能中断，表现为"按键没反应"。首版因此返工重烧一次。
 - 实测（秒表累积法）：T=505.5/1002/2000/5000ms，e=+1.1%/+0.2%/0%/0%；系统误差约 +0.3% 来自中断响应+软件重装初值。
 - 报告 docx 在桌面（实验6报告.docx），工程内不存报告；着色清单等过程文档已按他要求删除。
+
+## 2026-12-04 实验七（串口通讯）
+
+- 题目：定时器1方式2作波特率（1200/4800/9600/19200/38400/57600），中断收发；收 ≤30 byte、0x20 结尾字符串，逆序回发（末尾补空格）；晶振 11.0592MHz。
+- 源码 `src/uart_lab.c` = 他桌面 `思政/实验7_串口通讯/main.c` 原样收进；每轮只改 `#define BAUD` 一行重编重烧。9600 轮已烧（`logs/flash_uart_lab_9600_v2.txt`）；38400 档 RELOAD=0xFE 实际 28800（-25%），预期通讯失败，即思考题答案。
+- 官方串口助手 = AiCube-ISP v6.97D（STC 官方、STC-ISP 后继）：`D:\tools\AiCube-ISP-v6.97D\AiCube-ISP-v6.97D.exe`，包来自 `https://www.stcaimcu.com/data/download/Tools/AiCube-ISP-v6.97D.zip`（旧站 stcmcudata /STCISP/ 路径已 404）。串口助手在右侧「CDC/HID-串口助手」页；实测 COM9@9600 发 `abcdefg ` 收 `gfedcba `（收发计数 8/8）。
+- 自制备用助手 `tools/uart_assist.py`（pyserial+tkinter），自检 `logs/assist_selftest.txt` ok=True。
+- 报告 docx 在桌面（实验7报告.docx），程序清单栏尚空。
