@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # 编译 C51 源码并可选烧录
-# 用法: ./build.sh src/main.c          仅编译，产物在 build/
-#       ./build.sh src/main.c --burn   编译后进入烧录等待（板子拨开关冷启动）
+# 用法: ./build.sh src/seg_scroll.c          仅编译，产物在 build/
+#       ./build.sh src/seg_scroll.c --burn   编译后进入烧录等待（板子拨开关冷启动）
 set -euo pipefail
+shopt -s nocaseglob
 cd "$(dirname "$0")"
 
 KEIL="/d/Keil/C51/BIN"
@@ -21,6 +22,8 @@ mv -f "../$SRCDIR/$NAME".[Oo][Bb][Jj] "../$SRCDIR/$NAME".[Ll][Ss][Tt] . 2>/dev/n
 "$KEIL/BL51.EXE" "$NAME".OBJ >> "$NAME".build.log 2>&1 || { cat "$NAME".build.log; exit 1; }
 "$KEIL/OH51.EXE" "$NAME"     >> "$NAME".build.log 2>&1 || { cat "$NAME".build.log; exit 1; }
 grep -E "COMPILATION COMPLETE|Program Size" "$NAME".build.log || true
+# build/ 只归档 hex：清掉本轮中间产物（ABS/OBJ/LST/M51/日志）
+rm -f "$NAME" "$NAME".[Oo][Bb][Jj] "$NAME".[Ll][Ss][Tt] "$NAME".[Mm]51 "$NAME".build.log
 echo "产物: build/$NAME.hex"
 
 if [[ "${2:-}" == "--burn" ]]; then
